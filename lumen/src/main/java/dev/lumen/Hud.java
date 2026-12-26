@@ -248,7 +248,7 @@ public final class Hud {
             y += 17;
         }
         if (Feature.WORLD_TIME.on) {
-            long dayTime = Math.floorMod(mc.level.getDayTime(), 24000);
+            long dayTime = Math.floorMod(mc.level.getLevelData().getDayTime(), 24000);
             moduleChip(g, String.format("Время мира  %02d:%02d", (dayTime / 1000 + 6) % 24, dayTime % 1000 * 60 / 1000), 6, y, Feature.WORLD_TIME);
             y += 17;
         }
@@ -403,7 +403,7 @@ public final class Hud {
                 if (stack.isEmpty()) continue;
                 panel(g, ax, height - 22 * armorScale, 20 * armorScale, 20 * armorScale, 5 * armorScale,
                         (int) (176 * Feature.ARMOR.opacity) << 24 | 0x00101018);
-                g.item(stack, ax + 2 * armorScale, (int) (height - 20 * armorScale));
+                g.item(stack, (int) (ax + 2 * armorScale), (int) (height - 20 * armorScale));
                 g.itemDecorations(mc.font, stack, (int) (ax + 2 * armorScale), (int) (height - 20 * armorScale));
                 ax += 22 * armorScale;
             }

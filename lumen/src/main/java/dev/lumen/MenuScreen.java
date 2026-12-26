@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 import java.util.Arrays;
 import java.util.List;
 
@@ -74,10 +75,10 @@ public class MenuScreen extends Screen {
         });
         add(left + 156, top + 196, 120, "Тема: " + Config.themeName(), Config::nextTheme);
         add(left + 282, top + 196, 74, "Моды", () -> {
-            net.minecraft.Util.getPlatform().openUri("https://modrinth.com/mods");
+            Util.getPlatform().openUri("https://modrinth.com/mods");
         });
         add(left + 364, top + 196, 84, "Ресурспаки", () -> {
-            net.minecraft.Util.getPlatform().openUri("https://modrinth.com/resourcepacks");
+            Util.getPlatform().openUri("https://modrinth.com/resourcepacks");
         });
     }
 
