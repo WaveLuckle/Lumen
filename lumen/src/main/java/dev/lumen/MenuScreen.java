@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import java.util.Arrays;
 import java.util.List;
+import java.net.URI;
 
 public class MenuScreen extends Screen {
     private static final int FEATURES_PER_PAGE = 12;
@@ -75,10 +76,10 @@ public class MenuScreen extends Screen {
         });
         add(left + 156, top + 196, 120, "Тема: " + Config.themeName(), Config::nextTheme);
         add(left + 282, top + 196, 74, "Моды", () -> {
-            Util.getPlatform().openUri("https://modrinth.com/mods");
+            Util.getPlatform().openUri(URI.create("https://modrinth.com/mods"));
         });
         add(left + 364, top + 196, 84, "Ресурспаки", () -> {
-            Util.getPlatform().openUri("https://modrinth.com/resourcepacks");
+            Util.getPlatform().openUri(URI.create("https://modrinth.com/resourcepacks"));
         });
     }
 

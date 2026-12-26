@@ -248,7 +248,7 @@ public final class Hud {
             y += 17;
         }
         if (Feature.WORLD_TIME.on) {
-            long dayTime = Math.floorMod(mc.level.getLevelData().getDayTime(), 24000);
+            long dayTime = Math.floorMod(mc.level.getGameTime(), 24000);
             moduleChip(g, String.format("Время мира  %02d:%02d", (dayTime / 1000 + 6) % 24, dayTime % 1000 * 60 / 1000), 6, y, Feature.WORLD_TIME);
             y += 17;
         }
