@@ -119,8 +119,8 @@ public final class WorldFx {
         combo++;
         Vec3 eye = mc.player.getEyePosition();
         AABB box = e.getBoundingBox();
-        reach = eye.distanceTo(new Vec3(Mth.clamp(eye.x, box.minX, box.maxX),
-                Mth.clamp(eye.y, box.minY, box.maxY), Mth.clamp(eye.z, box.minZ, box.maxZ)));
+        reach = eye.distanceTo(new Vec3(Math.clamp(eye.x, box.minX, box.maxX),
+                Math.clamp(eye.y, box.minY, box.maxY), Math.clamp(eye.z, box.minZ, box.maxZ)));
         if (Feature.HIT_SOUND.on) mc.player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.35f, 1.6f);
         Vec3 center = new Vec3(e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ());
         if (Feature.WAVE.on) rings.add(new Ring(center, lastHit, 1.2, 0.45));
