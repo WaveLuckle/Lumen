@@ -135,6 +135,7 @@ public final class Config {
     };
     private static final String[] NAMES = {"Nebula", "Sunset", "Mint", "Mono", "Blood", "Gold"};
     private static int theme;
+    private static boolean animatedTheme = true;
     private static long colorUpdateTime;
     private static double colorTime;
     private static int colorTheme = -1;
@@ -147,6 +148,10 @@ public final class Config {
 
     public static void nextTheme() { theme = (theme + 1) % THEMES.length; }
 
+    public static boolean animatedTheme() { return animatedTheme; }
+
+    public static void toggleAnimatedTheme() { animatedTheme = !animatedTheme; }
+
     /** Плавный перелив между двумя цветами темы; phase 0..1. */
     public static int color(double phase, float alpha) {
         long now = System.nanoTime();
@@ -155,7 +160,7 @@ public final class Config {
             colorTime = now / 3.0e9;
             colorTheme = theme;
         }
-        double t = 0.5 + 0.5 * Math.sin((phase + colorTime) * Math.PI * 2);
+        double t = animatedTheme ? 0.5 + 0.5 * Math.sin((phase + colorTime) * Math.PI * 2) : 0.5;
         int a = THEMES[theme][0], b = THEMES[theme][1], rgb = 0;
         for (int shift = 0; shift <= 16; shift += 8) {
             int x = (a >> shift) & 255, y = (b >> shift) & 255;
@@ -176,6 +181,7 @@ public final class Config {
                 f.opacity = readFloat(p, f.name() + ".opacity", 1f, 0.1f, 1f);
             }
             theme = Math.floorMod(Integer.parseInt(p.getProperty("theme", "0")), THEMES.length);
+            animatedTheme = Boolean.parseBoolean(p.getProperty("animatedTheme", "true"));
         } catch (IOException | NumberFormatException e) {
             System.err.println("[Lumen] config load failed: " + e);
         }
@@ -201,6 +207,7 @@ public final class Config {
             p.setProperty(f.name() + ".opacity", Float.toString(f.opacity));
         }
         p.setProperty("theme", Integer.toString(theme));
+        p.setProperty("animatedTheme", Boolean.toString(animatedTheme));
         try (var out = Files.newOutputStream(file())) {
             p.store(out, "Lumen Visuals");
         } catch (IOException e) {
