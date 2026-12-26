@@ -6,9 +6,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import java.util.Arrays;
 import java.util.List;
+import java.awt.Desktop;
+import java.io.IOException;
 import java.net.URI;
 
 public class MenuScreen extends Screen {
@@ -76,11 +77,23 @@ public class MenuScreen extends Screen {
         });
         add(left + 156, top + 196, 120, "Тема: " + Config.themeName(), Config::nextTheme);
         add(left + 282, top + 196, 74, "Моды", () -> {
-            Util.getPlatform().openUri(URI.create("https://modrinth.com/mods"));
+            openModrinth("https://modrinth.com/mods");
         });
         add(left + 364, top + 196, 84, "Ресурспаки", () -> {
-            Util.getPlatform().openUri(URI.create("https://modrinth.com/resourcepacks"));
+            openModrinth("https://modrinth.com/resourcepacks");
         });
+    }
+
+    private static void openModrinth(String url) {
+        try {
+            if (!Desktop.isDesktopSupported() || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                throw new IOException("Desktop browser integration is unavailable");
+            }
+            Desktop.getDesktop().browse(URI.create(url));
+        } catch (IOException | UnsupportedOperationException e) {
+            System.err.println("[Lumen] Could not open Modrinth: " + e);
+            Hud.message("Не удалось открыть Modrinth");
+        }
     }
 
     private static List<Feature> features() {
